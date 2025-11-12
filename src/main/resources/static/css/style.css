@@ -1,0 +1,593 @@
+/* === VARIABLES GLOBALES === */
+:root {
+    --marron: #6d4c41;
+    --marron-oscuro: #3a2c20;
+    --marron-hover: #5c4230;
+
+    --fondo: #fdfaf6;
+    --texto: #3a2c20;
+    --bordes: #ddd;
+}
+p {
+    text-align: center;
+}
+/* RESET Y TIPOGRAFÍA BÁSICA */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI';
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+h3 {
+    text-align: center;
+}
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between; /* Puts space between logo and nav */
+    align-items: center;
+    background-color: var(--marron-oscuro);
+    color: white;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: inherit;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 1rem;
+    transition: color 0.3s ease;
+}
+nav a:hover {
+    color: #ffffff !important; /* Mantiene el texto blanco al pasar el ratón */
+}
+
+
+
+/* TÍTULOS */
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin: 2rem 0 1rem;
+    color: var(--marron-oscuro);
+}
+
+/* SECCIÓN HERO */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+
+
+.hero-text-index {
+    position: absolute;
+    top: 35%;
+    left: 5%;
+    color: #6d4c41;
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+
+/* BOTONES GRANDES */
+.botones-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    max-width: 900px;
+}
+
+/* Add this new rule to target the divs directly inside .botones-acciones */
+.botones-acciones > div {
+    flex: 1 1 auto; /* Allow items to grow and shrink, set a base width */
+    min-width: 220px; /* Minimum width for each item before wrapping */
+    max-width: 250px; /* Optional: Maximum width to prevent them from becoming too wide */
+    display: flex;
+    flex-direction: column; /* Stack button and description vertically within each div */
+    align-items: center; /* Center the button and description */
+    text-align: center; /* Ensure text is centered */
+}
+.boton-grande {
+    background-color: var(--marron);
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    display: block;
+    width: fit-content;
+    margin: 0.5rem auto; /* This line is updated */
+}
+
+.descripcion-boton {
+    font-size: 0.9em;
+    color: var(--texto);
+    margin-top: 0.5rem; /* Space between button and description */
+}
+
+
+.boton-grande:hover,
+.btn:hover {
+    color: white !important;
+    background-color: var(--marron-hover) !important;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    color: inherit !important;
+}
+/* BOTONES REUTILIZABLES */
+.btn {
+    display: inline-block;
+    background-color: var(--marron);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-group {
+    display: flex;
+    gap: 0.5rem; /* Espacio entre botones */
+    margin-top: 0.5rem;
+}
+
+.btn:hover {
+    background-color: var(--marron-hover);
+}
+
+a.btn:last-of-type {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 2rem;
+}
+
+/* TABLAS */
+table {
+    width: 90%;
+    margin: 1rem auto 2rem;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: var(--marron-oscuro);
+    color: white;
+}
+
+table th,
+table td {
+    padding: 0.8rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--bordes);
+}
+
+table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* FORMULARIOS */
+form {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+form input[type="number"],
+form input[type="text"] {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+form button {
+    background-color: var(--marron);
+    color: white;
+    padding: 0.8rem 1.6rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: var(--marron-hover);
+}
+
+/* MENSAJE DE CONFIRMACIÓN */
+.mensaje {
+    max-width: 600px;
+    margin: 4rem auto;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.mensaje h2 {
+    font-size: 2rem;
+    color: var(--marron-oscuro);
+    margin-bottom: 1rem;
+}
+
+.mensaje p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    width: 280px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.card-details p {
+    font-size: 0.95rem;
+    margin: 0.3rem 0;
+}
+
+.card .acciones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+/* COMPETICIONES CERRADAS */
+.card.cerrada {
+    background-color: #eee;
+    border: 2px dashed #ccc;
+}
+
+.card.cerrada .card-title {
+    color: #888;
+}
+
+.card.cerrada .cerrado {
+    color: red;
+    font-weight: bold;
+}
+
+/* DETALLES TÉCNICOS */
+.detalles-tecnicos {
+    background-color: #fff;
+    border-radius: 10px;
+    max-width: 700px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.detalles-tecnicos ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.detalles-tecnicos li {
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+}
+
+.aviso-cerrado {
+    margin-top: 1rem;
+    color: #b30000;
+    font-weight: bold;
+    text-align: center;
+}
+
+.imagen-centro {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin: 1rem 0;
+}
+
+.botonera {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.botonera .btn {
+    width: 100%;
+}
+
+
+.img-grande {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.titulo-fuera {
+    margin-top: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--marron-oscuro);
+}
+.login-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4rem 6rem;
+    min-height: calc(100vh - 80px); /* menos header */
+}
+
+.welcome-text {
+    font-size: 3rem;
+    font-weight: bold;
+    max-width: 400px;
+    line-height: 1.2;
+    color: #6d4c41;
+}
+.welcome-text2 {
+    font-size: 3rem;
+    font-weight: bold;
+    max-width: 600px;
+    color: #6d4c41;
+    text-align: left;
+    margin-right: auto;
+}
+
+.login-box {
+    background-color: #cdcaba;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    max-width: 300px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.boton {
+    text-align: center;
+}
+
+.login-box img {
+    width: 100px;
+    margin-bottom: 1rem;
+}
+
+.login-box h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #6d4c41;
+}
+
+
+.input-group {
+    margin-bottom: 1rem;
+    display: flex; /* Añadimos flexbox para controlar el ancho */
+    flex-direction: column; /* Aseguramos que los elementos internos estén en columna */
+}
+
+.input-group .form-control {
+    width: 100%; /* Los inputs ocuparán el ancho del contenedor .input-group */
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* Importante para que el padding y el border no aumenten el ancho total */
+}
+
+.input-group .error {
+    color: red;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    text-align: left; /* Alinea el mensaje de error a la izquierda */
+}
+
+
+
+.login-button {
+    background-color: #6d4c41;
+    color: white;
+}
+.login-button:hover {
+    background-color: #4a3a2b;
+}
+
+/* ================================
+   Pago simulado
+   ================================ */
+
+body.pago-simulado .payment-box {
+    max-width: 500px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: #f7f7f7;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+body.pago-simulado .payment-box h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+body.pago-simulado .card-logos {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+body.pago-simulado .card-logos img {
+    height: 30px;
+}
+
+body.pago-simulado .info {
+    text-align: center;
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 2rem;
+}
+
+body.pago-simulado .btn-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+body.pago-simulado .btn-primary,
+body.pago-simulado .btn-secondary {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+body.pago-simulado .btn-primary {
+    background-color: #28a745;
+    color: white;
+}
+
+body.pago-simulado .btn-secondary {
+    background-color: #ccc;
+    color: black;
+}
+/* ================================
+   Estilos específicos: Confirmación de inscripción
+   ================================ */
+
+body.confirmacion-inscripcion .mensaje-confirmacion {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 2rem;
+    background-color: #e8f5e9;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+body.confirmacion-inscripcion .mensaje-confirmacion h2 {
+    color: #2e7d32;
+    margin-bottom: 1rem;
+}
+
+body.confirmacion-inscripcion .mensaje-confirmacion p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+body.confirmacion-inscripcion .botones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+body.confirmacion-inscripcion .btn-primary,
+body.confirmacion-inscripcion .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body.confirmacion-inscripcion .btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+body.confirmacion-inscripcion .btn-secondary {
+    background-color: #ddd;
+    color: #333;
+}
+
+.error {
+    color: red;
+    font-size: 1em;
+    margin-top: 4px;
+}
+
+input.error, select.error {
+    border: 2px solid red;
+}
+
+.nombre-usuario {
+    background-color: #4e342e;
+    color: white;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+
+.grid-inscripciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 1rem 0;
+}
